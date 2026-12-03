@@ -18,7 +18,9 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 14px 24px;
-    background: #0d1829;
+    background: rgba(13, 24, 41, 0.6);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
 }
 
 .menu-logo {
