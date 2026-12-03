@@ -82,32 +82,39 @@ html, body {
 }
 
 .room.cafe {
-    top: 16%;
-    left: 6%;
-    width: 24%;
-    height: 18%;
+    top: 20%;
+    left: 4%;
+    width: 44%;
+    height: 26%;
 }
 
 .room.toilets {
-    top: 16%;
-    right: 6%;
-    width: 24%;
-    height: 18%;
+    top: 20%;
+    right: 4%;
+    width: 44%;
+    height: 26%;
 }
 
 .room.reception {
-    top: 58%;
-    left: 6%;
-    width: 24%;
-    height: 18%;
+    top: 62%;
+    left: 4%;
+    width: 44%;
+    height: 32%;
+}
+
+.room.office {
+    top: 62%;
+    right: 4%;
+    width: 44%;
+    height: 32%;
 }
 
 .corridor {
     position: absolute;
     left: 4%;
     right: 4%;
-    top: 42%;
-    height: 9%;
+    top: 50%;
+    height: 8%;
     background: var(--corridor-bg);
     border-radius: 6px;
     display: flex;
@@ -137,33 +144,32 @@ html, body {
     margin-left: auto;
 }
 
-/* ---------- Pull-down search sheet ---------- */
+/* ---------- Search sheet: open by default, swipe up to collapse ---------- */
 
 .search-sheet {
     position: fixed;
     top: 44px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(92vw, 360px);
-    max-height: 34px;
+    left: 0;
+    right: 0;
+    max-height: 420px;
     overflow: hidden;
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border-radius: 0 0 16px 16px;
+    border-radius: 0 0 18px 18px;
     box-shadow: 0 8px 20px rgba(20, 35, 59, 0.18);
     transition: max-height 0.3s ease;
     z-index: 50;
 }
 
-.search-sheet.open {
-    max-height: 230px;
+.search-sheet.collapsed {
+    max-height: 34px;
 }
 
 .sheet-handle {
     display: block;
     width: 100%;
-    height: 34px;
+    height: 30px;
     border: none;
     background: transparent;
     cursor: pointer;
@@ -173,39 +179,39 @@ html, body {
 .sheet-handle::after {
     content: "";
     position: absolute;
-    top: 14px;
+    top: 12px;
     left: 50%;
     transform: translateX(-50%);
-    width: 36px;
-    height: 4px;
-    border-radius: 2px;
+    width: 40px;
+    height: 5px;
+    border-radius: 3px;
     background: #c7cdd8;
 }
 
 .sheet-content {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 2px 16px 14px;
+    gap: 14px;
+    padding: 4px 20px 20px;
 }
 
 .field label {
     display: block;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     color: #6b7280;
-    margin-bottom: 2px;
+    margin-bottom: 4px;
 }
 
 .field select {
     width: 100%;
-    padding: 6px 8px;
-    font-size: 13px;
+    padding: 14px 12px;
+    font-size: 17px;
     font-family: inherit;
     border: 1px solid #ccd2db;
-    border-radius: 6px;
+    border-radius: 10px;
     background: #fff;
     color: var(--navy);
 }
@@ -215,9 +221,9 @@ html, body {
     border: 1px solid #ccd2db;
     background: #fff;
     border-radius: 50%;
-    width: 26px;
-    height: 26px;
-    font-size: 13px;
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
     line-height: 1;
     cursor: pointer;
     color: var(--navy);
@@ -225,15 +231,32 @@ html, body {
 
 .find-btn {
     margin-top: 2px;
-    padding: 9px;
+    padding: 16px;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     background: var(--navy);
     color: #fff;
     font-family: inherit;
     font-weight: 700;
-    font-size: 13px;
+    font-size: 17px;
     cursor: pointer;
+}
+
+/* Extra-large touch targets on phones */
+@media (max-width: 480px) {
+    .field select {
+        padding: 16px 14px;
+        font-size: 18px;
+    }
+
+    .find-btn {
+        padding: 18px;
+        font-size: 18px;
+    }
+
+    .field label {
+        font-size: 12px;
+    }
 }
 
 /* ---------- Room info overlay ---------- */

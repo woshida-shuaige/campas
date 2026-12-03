@@ -2,10 +2,10 @@ const sheet = document.getElementById('searchSheet');
 const handle = document.getElementById('sheetHandle');
 
 handle.addEventListener('click', () => {
-    sheet.classList.toggle('open');
+    sheet.classList.toggle('collapsed');
 });
 
-// simple touch "pull down to reveal" support
+// open by default; swipe up to collapse, swipe down to bring it back
 let touchStartY = 0;
 
 sheet.addEventListener('touchstart', (e) => {
@@ -14,10 +14,10 @@ sheet.addEventListener('touchstart', (e) => {
 
 sheet.addEventListener('touchmove', (e) => {
     const deltaY = e.touches[0].clientY - touchStartY;
-    if (deltaY > 24) {
-        sheet.classList.add('open');
-    } else if (deltaY < -24) {
-        sheet.classList.remove('open');
+    if (deltaY < -24) {
+        sheet.classList.add('collapsed');
+    } else if (deltaY > 24) {
+        sheet.classList.remove('collapsed');
     }
 });
 
@@ -38,6 +38,10 @@ const roomInfo = {
     reception: {
         title: 'Reception',
         text: 'Front desk for visitor check-in, lost property and general enquiries.'
+    },
+    office: {
+        title: 'Office',
+        text: 'Staff office. Visitors should check in at Reception first.'
     },
     entrance: {
         title: 'Main Entrance',
