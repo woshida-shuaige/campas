@@ -1,0 +1,294 @@
+:root {
+    --navy: #14233b;
+    --accent: #ef9332;
+    --room-border: #14233b;
+    --room-bg: #ffffff;
+    --corridor-bg: #dde4ee;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    height: 100%;
+    font-family: 'Nunito', Arial, sans-serif;
+    overflow: hidden;
+    background: #eef1f6;
+}
+
+/* ---------- Menu bar ---------- */
+
+.menu-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    background: #0d1829;
+    z-index: 60;
+}
+
+.menu-logo {
+    font-weight: 800;
+    font-size: 16px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.menu-links {
+    display: flex;
+    gap: 16px;
+}
+
+.menu-links a {
+    font-weight: 700;
+    font-size: 13px;
+    color: #c7cedb;
+    text-decoration: none;
+}
+
+.menu-links a:hover {
+    color: var(--accent);
+}
+
+/* ---------- Full-screen floor plan ---------- */
+
+.floor-map {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+.room {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--room-bg);
+    border: 2px solid var(--room-border);
+    border-radius: 8px;
+    color: var(--navy);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: clamp(11px, 2.8vw, 14px);
+    cursor: pointer;
+    padding: 0;
+}
+
+.room.cafe {
+    top: 16%;
+    left: 6%;
+    width: 24%;
+    height: 18%;
+}
+
+.room.toilets {
+    top: 16%;
+    right: 6%;
+    width: 24%;
+    height: 18%;
+}
+
+.room.reception {
+    top: 58%;
+    left: 6%;
+    width: 24%;
+    height: 18%;
+}
+
+.corridor {
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    top: 42%;
+    height: 9%;
+    background: var(--corridor-bg);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 14px;
+}
+
+.entrance {
+    width: 7px;
+    height: 70%;
+    background: #1f8a6f;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.lift,
+.stairs {
+    font-size: 18px;
+    color: var(--navy);
+    cursor: pointer;
+}
+
+.stairs {
+    margin-left: auto;
+}
+
+/* ---------- Pull-down search sheet ---------- */
+
+.search-sheet {
+    position: fixed;
+    top: 44px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92vw, 360px);
+    max-height: 34px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 0 0 16px 16px;
+    box-shadow: 0 8px 20px rgba(20, 35, 59, 0.18);
+    transition: max-height 0.3s ease;
+    z-index: 50;
+}
+
+.search-sheet.open {
+    max-height: 230px;
+}
+
+.sheet-handle {
+    display: block;
+    width: 100%;
+    height: 34px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    position: relative;
+}
+
+.sheet-handle::after {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 4px;
+    border-radius: 2px;
+    background: #c7cdd8;
+}
+
+.sheet-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 2px 16px 14px;
+}
+
+.field label {
+    display: block;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6b7280;
+    margin-bottom: 2px;
+}
+
+.field select {
+    width: 100%;
+    padding: 6px 8px;
+    font-size: 13px;
+    font-family: inherit;
+    border: 1px solid #ccd2db;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--navy);
+}
+
+.swap-btn {
+    align-self: center;
+    border: 1px solid #ccd2db;
+    background: #fff;
+    border-radius: 50%;
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--navy);
+}
+
+.find-btn {
+    margin-top: 2px;
+    padding: 9px;
+    border: none;
+    border-radius: 8px;
+    background: var(--navy);
+    color: #fff;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* ---------- Room info overlay ---------- */
+
+.room-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 35, 59, 0.72);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 100;
+}
+
+.room-overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.overlay-card {
+    position: relative;
+    width: 85%;
+    max-width: 320px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 26px 22px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.overlay-close {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    border: none;
+    background: none;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--navy);
+    cursor: pointer;
+}
+
+.overlay-card h2 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    color: var(--navy);
+}
+
+.overlay-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+}

@@ -1,0 +1,161 @@
+:root {
+    --bg: #111113;
+    --purple: #8b2fd1;
+    --purple-light: #b05fef;
+    --gold: #e0a92d;
+    --text-muted: #cfcfd6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: #ffffff;
+    font-family: 'Nunito', sans-serif;
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+/* ---------- Menu bar ---------- */
+
+.menu-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: #0a0a0c;
+}
+
+.menu-logo {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.menu-links {
+    display: flex;
+    gap: 20px;
+}
+
+.menu-links a {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.menu-links a:hover {
+    color: var(--purple-light);
+}
+
+/* ---------- Hero / logo ---------- */
+
+.hero {
+    text-align: center;
+    padding: 48px 24px 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.logo-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+}
+
+.logo-text {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 54px;
+    letter-spacing: 1px;
+    margin: 0;
+    color: #ffffff;
+}
+
+.logo-text span {
+    color: var(--purple-light);
+}
+
+.tagline {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 22px;
+    color: var(--text-muted);
+    margin: 6px 0 0;
+}
+
+.divider {
+    border: none;
+    border-top: 3px solid var(--gold);
+    margin: 0 24px;
+}
+
+/* ---------- Purple block ---------- */
+
+.purple-block {
+    background: var(--purple);
+    padding: 36px 24px;
+}
+
+.purple-block h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1.2;
+    margin: 0;
+    color: #ffffff;
+}
+
+.heading-left {
+    text-align: left;
+}
+
+.heading-right {
+    text-align: right;
+    margin-top: 40px;
+}
+
+/* ---------- Features ---------- */
+
+.features {
+    padding: 32px 24px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.bullet {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--purple-light);
+    flex-shrink: 0;
+}
+
+.feature p {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 500;
+    font-size: 19px;
+    line-height: 1.3;
+    margin: 0;
+    color: #ffffff;
+}

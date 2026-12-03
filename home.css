@@ -1,0 +1,107 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #14233b;
+    font-family: 'Nunito', Arial, sans-serif;
+}
+
+/* ---------- Menu bar ---------- */
+
+.menu-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
+    background: #0d1829;
+}
+
+.menu-logo {
+    font-weight: 800;
+    font-size: 18px;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.menu-links {
+    display: flex;
+    gap: 20px;
+}
+
+.menu-links a {
+    font-weight: 700;
+    font-size: 14px;
+    color: #c7cedb;
+    text-decoration: none;
+}
+
+.menu-links a:hover {
+    color: #ef9332;
+}
+
+.floor-list-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.floor-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    max-width: 320px;
+}
+
+.floor-btn {
+    display: block;
+    width: 100%;
+    padding: 16px 48px;
+    font-size: 18px;
+    font-weight: 700;
+    font-family: inherit;
+    color: #14233b;
+    background: #ef9332;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+.floor-btn:hover {
+    background: #f6a94f;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 480px) {
+    .floor-list {
+        max-width: 100%;
+        gap: 14px;
+    }
+
+    .floor-btn {
+        padding: 14px 24px;
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 360px) {
+    body {
+        padding: 16px;
+    }
+
+    .floor-btn {
+        padding: 13px 18px;
+        font-size: 16px;
+        border-radius: 6px;
+    }
+}

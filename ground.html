@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="ground.css" />
+    <title>Ground Floor - Campass</title>
+</head>
+<body>
+
+    <!-- ========== Menu bar ========== -->
+    <nav class="menu-bar">
+        <a href="index.html" class="menu-logo">Campas</a>
+        <div class="menu-links">
+            <a href="home.html">Floors</a>
+            <a href="ground.html">Ground</a>
+        </div>
+    </nav>
+    <!-- ========== End menu bar ========== -->
+
+    <!-- Pull-down "From / To" search sheet, hidden by default -->
+    <div class="search-sheet" id="searchSheet">
+        <button class="sheet-handle" id="sheetHandle" aria-label="Show route search"></button>
+
+        <div class="sheet-content">
+            <div class="field">
+                <label>From</label>
+                <select>
+                    <option>Main Entrance</option>
+                    <option>Café</option>
+                    <option>Reception</option>
+                    <option>Toilets</option>
+                </select>
+            </div>
+
+            <button class="swap-btn" aria-label="Swap from and to">&#8645;</button>
+
+            <div class="field">
+                <label>To</label>
+                <select>
+                    <option>Toilets</option>
+                    <option>Café</option>
+                    <option>Reception</option>
+                    <option>Main Entrance</option>
+                </select>
+            </div>
+
+            <button class="find-btn">Find route</button>
+        </div>
+    </div>
+
+    <!-- Full-screen floor plan background -->
+    <div class="floor-map">
+        <button class="room cafe" data-room="cafe">Café</button>
+        <button class="room toilets" data-room="toilets">Toilets</button>
+        <button class="room reception" data-room="reception">Reception</button>
+
+        <div class="corridor">
+            <button class="entrance" data-room="entrance" aria-label="Entrance"></button>
+            <span class="lift" data-room="lift" title="Lift">&#8597;</span>
+            <span class="stairs" data-room="stairs" title="Stairs">&#9638;</span>
+        </div>
+    </div>
+
+    <!-- Translucent full-screen room info overlay -->
+    <div class="room-overlay" id="roomOverlay">
+        <div class="overlay-card">
+            <button class="overlay-close" id="overlayClose" aria-label="Close">&times;</button>
+            <h2 id="overlayTitle"></h2>
+            <p id="overlayText"></p>
+        </div>
+    </div>
+
+    <script src="ground.js"></script>
+</body>
+</html>
